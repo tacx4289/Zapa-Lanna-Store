@@ -1145,6 +1145,7 @@
                 '</div>'
               ) : '') +
               '<div class="d-flex justify-content-between align-items-center mb-2"><span class="small fw-bold">ยอดสุทธิ:</span><span class="fs-5 fw-bold text-danger">฿' + Number(o[3]).toLocaleString() + '</span></div>' +
+              (o[11] ? '<div class="text-center mb-2"><a href="' + o[11] + '" target="_blank" rel="noopener" class="btn btn-primary btn-sm w-100 rounded-pill text-decoration-none"><i class="bi bi-download me-1"></i>ดาวน์โหลดไฟล์</a></div>' : '') +
               '<div class="row g-2">' +
                 '<div class="col-6">' + leftBtn + '</div>' +
                 '<div class="col-6"><button class="btn btn-outline-danger btn-sm w-100 rounded-pill" ' + cancelBtnDisabled + ' onclick="cancelOrder(\'' + o[0] + '\')">ยกเลิกคำสั่งซื้อ</button></div>' +
@@ -1464,7 +1465,7 @@
             <button class="btn btn-xs btn-warning py-1 px-3 rounded-pill" onclick='printShippingLabel("${o[0]}")'><i class="bi bi-printer me-1"></i> ใบปะหน้าขนส่ง</button>
             <span class="status-badge ${stCls}">${o[4]}</span>
           </div>
-          <div class="fw-bold text-dark mb-1" style="font-size: 0.95rem;">เลขที่ออเดอร์: ${o[0]}</div>
+          <div class="fw-bold text-dark mb-1" style="font-size: 0.95rem;">เลขที่ออเดอร์: ${o[0]}${hasWatermarkCat ? ` <button class="btn btn-xs btn-outline-secondary rounded-pill ms-1" onclick='copyAdminInfo(${JSON.stringify(o[0])}, "เลขที่ออเดอร์")'><i class="bi bi-clipboard me-1"></i>คัดลอก</button>` : ''}</div>
           <div class="small text-muted mb-2">${new Date(o[2]).toLocaleString()}</div>
           <div class="bg-light p-2 rounded-3 mb-2">
             ${items.map(it => `<div class="d-flex gap-2 small mb-1"><img src="${it.img}" style="width:30px;height:30px;border-radius:4px;object-fit:contain;background:#fff;"><div>${it.name} x ${it.qty} (฿${it.price.toLocaleString()})</div></div>`).join('')}
@@ -1486,7 +1487,6 @@
           ${hasWatermarkCat ? `<div class="d-flex gap-2 mb-2 px-1">
             <button class="btn btn-xs btn-outline-primary rounded-pill flex-fill" style="font-size:11px;" onclick='copyAdminInfo(${JSON.stringify(watermarkNamesText)}, "ชื่อ/ฉายา")'><i class="bi bi-clipboard me-1"></i>คัดลอกชื่อ</button>
             <button class="btn btn-xs btn-outline-success rounded-pill flex-fill" style="font-size:11px;" onclick='copyAdminInfo(${JSON.stringify(o[9])}, "เบอร์โทร")'><i class="bi bi-clipboard me-1"></i>คัดลอกเบอร์โทร</button>
-            <button class="btn btn-xs btn-outline-info rounded-pill flex-fill" style="font-size:11px;" onclick='copyAdminInfo(${JSON.stringify(o[10])}, "อีเมล")'><i class="bi bi-clipboard me-1"></i>คัดลอกอีเมล</button>
           </div>` : ''}
           <div class="row g-2 align-items-end">
             <div class="col-6">
